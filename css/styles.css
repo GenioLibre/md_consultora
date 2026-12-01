@@ -2,6 +2,47 @@
    MD Consultora — estilos
    ========================================================================== */
 
+/* Fuentes (autoalojadas, licencia OFL) ---------------------------------- */
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/jost-latin-600-normal.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../fonts/bodoni-moda-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../fonts/bodoni-moda-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --md-blue: #0054a7;
   --md-blue-hover: #00468d;
@@ -14,8 +55,13 @@
   --md-line: #e2e8ef;
   --md-white: #ffffff;
 
-  --font-ui: "Century Gothic", "Didact Gothic", "Questrial", sans-serif;
+  --font-ui: "Jost", "Century Gothic", sans-serif;
   --font-serif: "Bodoni Moda", "Didot", "Playfair Display", serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
 }
 
 /* Base ------------------------------------------------------------------- */
@@ -118,8 +164,8 @@ button {
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  padding: 0 20px;
-  border-radius: 6px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -135,7 +181,7 @@ button {
 
 .md-btn-lg {
   min-height: 56px;
-  padding: 0 26px;
+  padding: 0 32px;
 }
 
 .md-btn-primary {
@@ -292,7 +338,7 @@ button {
   margin: 0;
   color: var(--md-navy);
   font-size: clamp(44px, 4.3vw, 82px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.035em;
 }
@@ -334,13 +380,13 @@ button {
 
 /* Experiencia ------------------------------------------------------------ */
 .md-stats {
-  padding-bottom: 96px;
+  padding: 24px 0 110px;
 }
 
 .md-stats-grid {
   display: grid;
   grid-template-columns: 506fr 440fr 374fr;
-  padding: 40px 0;
+  padding: 48px 0;
   border-top: 1px solid var(--md-line);
   border-bottom: 1px solid var(--md-line);
 }
@@ -372,7 +418,7 @@ button {
 
 /* Secciones -------------------------------------------------------------- */
 .md-section {
-  padding: 120px 0;
+  padding: 150px 0;
 }
 
 .md-solutions {
@@ -384,14 +430,14 @@ button {
   align-items: flex-end;
   justify-content: space-between;
   gap: 48px;
-  margin-bottom: 64px;
+  margin-bottom: 80px;
 }
 
 .md-h2 {
   margin: 0;
   color: var(--md-navy);
   font-size: clamp(36px, 3vw, 56px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.035em;
 }
@@ -417,7 +463,7 @@ button {
 .md-service-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
+  gap: 28px;
 }
 
 .md-service-card {
@@ -425,7 +471,7 @@ button {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--md-line);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--md-white);
   transition:
     box-shadow 0.25s ease,
@@ -460,7 +506,7 @@ button {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 36px 22px 30px;
+  padding: 36px 28px 32px;
 }
 
 .md-card-category {
@@ -476,7 +522,7 @@ button {
   margin: 0;
   color: var(--md-navy);
   font-size: 21px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.01em;
 }
@@ -505,92 +551,140 @@ button {
   color: var(--md-navy);
 }
 
-/* Nosotros --------------------------------------------------------------- */
+/* Nosotros ---------------------------------------------------------------- */
 .md-about {
   background: var(--md-wash);
-  padding: 128px 0;
 }
 
-.md-about-grid {
+.md-about-intro {
   display: grid;
-  grid-template-columns: 566fr 622fr;
-  gap: 132px;
+  grid-template-columns: 1fr 1fr;
+  gap: 110px;
   align-items: center;
 }
 
-.md-vision {
+.md-about-media {
   position: relative;
-  overflow: hidden;
-  padding: 128px 42px 112px;
-  border-radius: 14px;
-  background: var(--md-blue);
-  color: var(--md-white);
+  margin: 0;
 }
 
-.md-vision-mark {
+.md-about-media img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 40px 70px -50px rgba(11, 31, 58, 0.55);
+}
+
+.md-about-badge {
   position: absolute;
-  top: 40px;
-  right: 18px;
+  right: -28px;
+  bottom: 36px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  color: rgba(255, 255, 255, 0.07);
-  pointer-events: none;
+  gap: 2px;
+  padding: 18px 26px;
+  border-radius: var(--radius-md);
+  background: var(--md-white);
+  box-shadow: 0 24px 50px -30px rgba(11, 31, 58, 0.45);
 }
 
-.md-vision-mark-md {
-  font-size: 128px;
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
+.md-about-badge strong {
+  color: var(--md-blue);
+  font-size: 22px;
+  font-weight: 500;
 }
 
-.md-vision-mark-sub {
-  margin-top: 30px;
-  font-size: 10px;
-  letter-spacing: 0.6em;
-  text-transform: uppercase;
-}
-
-.md-vision h3 {
-  max-width: 470px;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1.38;
-  letter-spacing: -0.03em;
-}
-
-.md-vision-rule {
-  display: block;
-  width: 45px;
-  height: 2px;
-  margin: 30px 0 36px;
-  background: var(--md-teal);
-}
-
-.md-vision-text {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
+.md-about-badge span {
+  color: var(--md-muted);
+  font-size: 13px;
 }
 
 .md-about-copy > p:not(.md-kicker) {
-  margin: 30px 0 0;
+  margin: 26px 0 0;
   color: var(--md-muted);
-  font-size: 15px;
-  line-height: 1.75;
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 .md-about-copy .md-h2 + p {
   margin-top: 34px;
 }
 
+.md-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.md-values li {
+  padding: 8px 16px;
+  border: 1px solid rgba(0, 84, 167, 0.18);
+  border-radius: var(--radius-pill);
+  background: var(--md-white);
+  color: var(--md-blue);
+  font-size: 13px;
+}
+
+/* Misión, visión y objetivos: columnas abiertas, sin recuadros */
+.md-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px;
+  margin-top: 120px;
+}
+
+.md-pillar {
+  padding-top: 34px;
+  border-top: 2px solid var(--md-teal);
+}
+
+.md-pillar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--md-white);
+  color: var(--md-blue);
+  box-shadow: 0 16px 34px -22px rgba(11, 31, 58, 0.5);
+}
+
+.md-pillar-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.md-pillar h3 {
+  margin: 26px 0 0;
+  color: var(--md-navy);
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.md-pillar > p {
+  margin-top: 18px;
+  color: var(--md-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
 .md-checklist {
   display: grid;
-  gap: 22px;
-  margin: 44px 0 0;
+  gap: 16px;
+  margin: 22px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -599,7 +693,8 @@ button {
   display: flex;
   gap: 12px;
   color: var(--md-navy);
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .md-checklist li::before {
@@ -607,27 +702,17 @@ button {
   color: var(--md-blue);
 }
 
-/* CTA -------------------------------------------------------------------- */
-.md-cta-section {
-  padding: 88px 0 0;
-}
-
-.md-cta-card {
+/* CTA: banda celeste a ancho completo ------------------------------------ */
+.md-cta-band {
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
   overflow: hidden;
-  padding: 64px 60px;
-  border-radius: 18px;
-  background: var(--md-blue);
-  box-shadow: 0 34px 60px -40px rgba(11, 31, 58, 0.45);
+  padding: 120px 0;
+  background: linear-gradient(115deg, #e8f9fc 0%, #ccf3f9 55%, #a9ebf4 100%);
 }
 
-.md-cta-card::before,
-.md-cta-card::after {
+.md-cta-band::before,
+.md-cta-band::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -635,21 +720,27 @@ button {
   pointer-events: none;
 }
 
-.md-cta-card::before {
-  top: -230px;
-  right: -140px;
-  width: 620px;
-  height: 620px;
-  background: rgba(255, 255, 255, 0.035);
+.md-cta-band::before {
+  top: -260px;
+  right: -120px;
+  width: 640px;
+  height: 640px;
+  background: rgba(255, 255, 255, 0.35);
 }
 
-.md-cta-card::after {
-  top: -150px;
-  right: -90px;
-  width: 440px;
-  height: 440px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: #0054a7;
+.md-cta-band::after {
+  bottom: -320px;
+  right: 22%;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(0, 84, 167, 0.1);
+}
+
+.md-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
 }
 
 /* Noticias --------------------------------------------------------------- */
@@ -660,7 +751,7 @@ button {
 .md-news-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: 44px;
 }
 
 .md-news-card {
@@ -674,7 +765,7 @@ button {
   width: 100%;
   aspect-ratio: 419 / 215;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .md-news-meta {
@@ -706,7 +797,7 @@ button {
 
 /* Contacto --------------------------------------------------------------- */
 .md-contact {
-  padding: 130px 0 160px;
+  padding: 150px 0 170px;
   background: var(--md-blue);
   color: var(--md-white);
 }
@@ -720,7 +811,7 @@ button {
 .md-contact-title {
   margin: 0;
   font-size: clamp(44px, 3.8vw, 72px);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.035em;
 }
@@ -854,8 +945,16 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .md-about-grid {
+  .md-about-intro {
     gap: 64px;
+  }
+
+  .md-about-badge {
+    right: 16px;
+  }
+
+  .md-pillars {
+    gap: 40px;
   }
 
   }
@@ -1008,8 +1107,9 @@ button {
     margin-bottom: 40px;
   }
 
-  .md-about-grid,
-  .md-contact-grid {
+  .md-about-intro,
+  .md-contact-grid,
+  .md-pillars {
     grid-template-columns: 1fr;
     gap: 56px;
   }
@@ -1018,22 +1118,17 @@ button {
     padding: 80px 0;
   }
 
-  .md-vision {
-    padding: 96px 28px 64px;
+  .md-pillars {
+    margin-top: 72px;
   }
 
-  .md-vision h3 {
-    font-size: 26px;
+  .md-cta-band {
+    padding: 80px 0;
   }
 
-  .md-cta-section {
-    padding-top: 64px;
-  }
-
-  .md-cta-card {
+  .md-cta-inner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 48px 28px;
   }
 
   .md-news {

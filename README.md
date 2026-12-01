@@ -14,7 +14,7 @@ python -m http.server 8080
 
 ## Publicar
 
-Sube todo el contenido de la carpeta (`index.html`, `css/`, `js/`, `img/`, favicons y `robots.txt`)
+Sube todo el contenido de la carpeta (`index.html`, `css/`, `js/`, `img/`, `fonts/`, favicons y `robots.txt`)
 a la raíz del hosting (por ejemplo `public_html/` en cPanel).
 
 ## Estructura
@@ -23,3 +23,4 @@ a la raíz del hosting (por ejemplo `public_html/` en cPanel).
 - `css/styles.css` — estilos
 - `js/main.js` — menú en celular
 - `img/` — imágenes
+- `fonts/` — fuentes Jost y Bodoni Moda (licencia OFL)
